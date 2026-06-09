@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudyFlow - Smart Learning Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+</head>
+<body>
+
+<!-- ========================= -->
+<!-- LOADER -->
+<!-- ========================= -->
+
+<div id="loader">
+    <div class="loader-circle"></div>
+</div>
+
+<!-- ========================= -->
+<!-- MOBILE OVERLAY -->
+<!-- ========================= -->
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ========================= -->
+<!-- SIDEBAR -->
+<!-- ========================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+
+        <div>
+            <h2>StudyFlow</h2>
+            <span>Learning Dashboard</span>
+        </div>
+
+    </div>
+
+    <nav>
+
+        <a href="#dashboard">
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </a>
+
+        <a href="#tracker">
+            <i class="fa-solid fa-list-check"></i>
+            Materi
+        </a>
+
+        <a href="#pomodoro">
+            <i class="fa-solid fa-clock"></i>
+            Pomodoro
+        </a>
+
+        <a href="#notes">
+            <i class="fa-solid fa-note-sticky"></i>
+            Notes
+        </a>
+
+        <a href="#whiteboard">
+            <i class="fa-solid fa-pencil"></i>
+            Whiteboard
+        </a>
+
+        <a href="#spotify">
+            <i class="fa-brands fa-spotify"></i>
+            Spotify
+        </a>
+
+        <a href="#calculator">
+            <i class="fa-solid fa-calculator"></i>
+            Calculator
+        </a>
+
+    </nav>
+
+</aside>
+
+<!-- ========================= -->
+<!-- MAIN -->
+<!-- ========================= -->
+
+<div class="main">
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <button id="menuBtn" class="menu-btn">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div class="topbar-right">
+
+            <button id="themeToggle" class="theme-btn">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- DASHBOARD -->
+
+    <section id="dashboard" class="section">
+
+        <div class="welcome-card">
+
+            <h1>
+                Selamat Datang 👋
+            </h1>
+
+            <p>
+                Fokus belajar, tingkatkan produktivitas, dan capai targetmu.
+            </p>
+
+        </div>
+
+        <!-- REALTIME -->
+
+        <div class="dashboard-grid">
+
+        <div class="stats-grid">
+
+    <div class="stat-card">
+        <h3>Total Materi</h3>
+        <span id="totalTasks">0</span>
+    </div>
+
+    <div class="stat-card">
+        <h3>Materi Selesai</h3>
+        <span id="completedTasks">0</span>
+    </div>
+
+    <div class="stat-card">
+        <h3>Pomodoro Selesai</h3>
+        <span id="pomodoroCount">0</span>
+    </div>
+
+    <div class="stat-card">
+        <h3>Total Menit Fokus</h3>
+        <span id="focusMinutes">0</span>
+    </div>
+
+</div>
+
+            <div class="info-card">
+                <h3>Jam</h3>
+                <span id="liveClock">00:00:00</span>
+            </div>
+
+            <div class="info-card">
+                <h3>Hari</h3>
+                <span id="liveDay">Monday</span>
+            </div>
+
+            <div class="info-card">
+                <h3>Tanggal</h3>
+                <span id="liveDate">01</span>
+            </div>
+
+            <div class="info-card">
+                <h3>Tahun</h3>
+                <span id="liveYear">2026</span>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ====================== -->
+    <!-- STREAK -->
+    <!-- ====================== -->
+
+    <section class="section">
+
+        <div class="streak-card">
+
+            <h2>
+                🔥 Login Streak
+            </h2>
+
+            <div id="streakCount">
+                1 Hari
+            </div>
+
+            <p>
+                Tetap konsisten belajar setiap hari.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ====================== -->
+    <!-- TARGET -->
+    <!-- ====================== -->
+
+    <section class="section">
+
+        <div class="goal-card">
+
+            <h2>
+                🎯 Target Harian
+            </h2>
+
+            <input
+                type="number"
+                id="dailyGoal"
+                placeholder="Masukkan target jam belajar"
+            >
+
+            <button id="saveGoal">
+                Simpan Target
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ====================== -->
+    <!-- TRACKER -->
+    <!-- ====================== -->
+
+    <section id="tracker" class="section">
+
+        <div class="section-title">
+
+            <h2>
+                📚 Tracking Materi
+            </h2>
+
+        </div>
+
+        <div class="tracker-box">
+
+            <div class="tracker-input">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="Tambah materi..."
+                >
+
+                <button id="addTask">
+                    Tambah
+                </button>
+
+            </div>
+
+            <ul id="taskList"></ul>
+
+            <div class="progress-wrapper">
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress-fill"
+                        id="progressFill">
+                    </div>
+
+                </div>
+
+                <span id="progressText">
+                    0%
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ====================== -->
+    <!-- POMODORO -->
+    <!-- ====================== -->
+
+    <section id="pomodoro" class="section">
+
+        <div class="section-title">
+            <h2>⏳ Pomodoro Timer</h2>
+        </div>
+
+        <div class="pomodoro-card">
+
+            <div id="timerDisplay">
+                25:00
+            </div>
+
+            <div class="pomodoro-buttons">
+
+                <button id="startTimer">
+                    Start
+                </button>
+
+                <button id="pauseTimer">
+                    Pause
+                </button>
+
+                <button id="resetTimer">
+                    Reset
+                </button>
+                
+                <button id="focusMode">
+                    Focus Mode
+                </button>
+
+            </div>
+
+        </div>
+
+<audio
+id="alarmSound"
+src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg">
+</audio>
+
+    </section>
+
+    <!-- ====================== -->
+    <!-- NOTES -->
+    <!-- ====================== -->
+
+    <section id="notes" class="section">
+
+        <div class="section-title">
+            <h2>📝 Notes</h2>
+        </div>
+
+        <div class="notes-card">
+
+            <input
+                type="text"
+                id="searchNote"
+                placeholder="Cari catatan..."
+            >
+
+            <textarea
+                id="notesArea"
+                placeholder="Tulis catatanmu di sini...">
+            </textarea>
+
+            <div class="note-footer">
+
+                <span id="charCount">
+                    0 karakter
+                </span>
+
+                <button id="clearNote">
+                    Hapus
+                </button>
+
+                <button id="exportNotes">
+                    Export TXT
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ====================== -->
+    <!-- WHITEBOARD -->
+    <!-- ====================== -->
+
+    <section id="whiteboard" class="section">
+
+        <div class="section-title">
+            <h2>✏ Whiteboard</h2>
+        </div>
+
+        <div class="whiteboard-card">
+
+            <canvas id="canvas"></canvas>
+
+            <div class="board-tools">
+
+                <button id="penTool">
+                    Pencil
+                </button>
+
+                <button id="eraserTool">
+                    Eraser
+                </button>
+
+                <button id="clearBoard">
+                    Clear
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ====================== -->
+    <!-- SPOTIFY -->
+    <!-- ====================== -->
+
+    <section id="spotify" class="section">
+
+        <div class="section-title">
+            <h2>🎵 Spotify Playlist</h2>
+        </div>
+
+        <div class="spotify-card">
+          
+          <div class="spotify-control">
+
+    <input
+    type="text"
+    id="spotifyUrl"
+    placeholder="Paste Spotify Playlist Embed URL">
+
+    <button id="saveSpotify">
+        Simpan Playlist
+    </button>
+
+</div>
+
+            <iframe
+                id="spotifyFrame"
+                style="border-radius:12px"
+                src="https://open.spotify.com/embed/playlist/37i9dQZF1DX3PFzdbtx1Us"
+                width="100%"
+                height="352"
+                frameborder="0"
+                allowfullscreen=""
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture">
+            </iframe>
+
+        </div>
+
+    </section>
+
+    <!-- ====================== -->
+    <!-- CALCULATOR -->
+    <!-- ====================== -->
+
+    <section id="calculator" class="section">
+
+        <div class="section-title">
+            <h2>🧮 Calculator</h2>
+        </div>
+
+        <div class="calculator-card">
+
+            <input
+                type="text"
+                id="calcDisplay"
+                readonly
+            >
+
+            <div class="calc-buttons">
+
+                <button>7</button>
+                <button>8</button>
+                <button>9</button>
+                <button>/</button>
+
+                <button>4</button>
+                <button>5</button>
+                <button>6</button>
+                <button>*</button>
+
+                <button>1</button>
+                <button>2</button>
+                <button>3</button>
+                <button>-</button>
+
+                <button>0</button>
+                <button>.</button>
+                <button>=</button>
+                <button>+</button>
+
+                <button>%</button>
+                <button>C</button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ====================== -->
+    <!-- QUOTE -->
+    <!-- ====================== -->
+
+    <section class="section">
+
+        <div class="quote-card">
+
+            <h2>
+                💡 Daily Quote
+            </h2>
+
+            <p id="dailyQuote">
+                Konsistensi mengalahkan motivasi.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- ====================== -->
+    <!-- FOOTER -->
+    <!-- ====================== -->
+
+    <footer>
+
+        <p>
+            © 2026 StudyFlow Dashboard
+        </p>
+
+    </footer>
+
+</div>
+
+<!-- ========================= -->
+<!-- JAVASCRIPT -->
+<!-- ========================= -->
+
+<script src="script.js"></script>
+<script src="theme.js"></script>
+<script src="tracker.js"></script>
+<script src="pomodoro.js"></script>
+<script src="notes.js"></script>
+<script src="calculator.js"></script>
+<script src="whiteboard.js"></script>
+<script src="spotify.js"></script>
+<script src="streak.js"></script>
+
+<div id="toast"></div>
+
+</body>
+</html>
